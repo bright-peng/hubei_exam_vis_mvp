@@ -17,18 +17,18 @@ on:
 
 jobs:
   update-data:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v5
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
-        python-version: '3.9'
+        python-version: '3.12'
 
     - name: Install dependencies
       run: |
@@ -50,7 +50,7 @@ jobs:
         git add backend/data/exam.db backend/data/daily/ frontend/public/data/
         git status
         # 检查是否有文件变化
-        if [[ -n $(git status -s) ]]; then
+        if ! git diff --cached --quiet; then
           echo "changes=true" >> $GITHUB_OUTPUT
           git commit -m "Auto update daily stats via GitHub Actions"
           git push
@@ -60,7 +60,7 @@ jobs:
         fi
 
     - name: Set up Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v5
       with:
         node-version: '18'
 

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { Routes, Route, NavLink } from 'react-router-dom'
+import React from 'react'
+import { Routes, Route, Navigate, NavLink } from 'react-router-dom'
 import Dashboard from './legacy/pages/Dashboard'
 import MapView from './legacy/pages/MapView'
 import TrendView from './legacy/pages/TrendView'
@@ -7,30 +7,13 @@ import PositionList from './legacy/pages/PositionList'
 import DataUpload from './legacy/pages/DataUpload'
 import WuhanView from './legacy/pages/WuhanView'
 import WatchList from './legacy/pages/WatchList'
-import LockScreen from './components/LockScreen'
 import './AppLegacy.css'
 
 const AppLegacy: React.FC = () => {
-    const [isLocked, setIsLocked] = useState(true)
-
-    useEffect(() => {
-        // 检查会话存储中是否有解锁标记
-        const unlocked = sessionStorage.getItem('app_unlocked') === 'true'
-        setIsLocked(!unlocked)
-    }, [])
-
-    const handleUnlock = (): void => {
-        sessionStorage.setItem('app_unlocked', 'true')
-        setIsLocked(false)
-    }
 
     const switchToArco = (): void => {
         localStorage.setItem('ui_version', 'arco')
         window.location.reload()
-    }
-
-    if (isLocked) {
-        return <LockScreen onUnlock={handleUnlock} />
     }
 
     return (
@@ -82,7 +65,7 @@ const AppLegacy: React.FC = () => {
                     <Route path="/watchlist" element={<WatchList />} />
                     <Route path="/trend" element={<TrendView />} />
                     <Route path="/positions" element={<PositionList />} />
-                    <Route path="/upload" element={<DataUpload />} />
+                    <Route path="/upload" element={import.meta.env.DEV ? <DataUpload /> : <Navigate to="/" replace />} />
                 </Routes>
             </main>
 

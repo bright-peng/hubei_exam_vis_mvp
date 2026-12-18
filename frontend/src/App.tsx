@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Layout, Menu, Typography, Space } from '@arco-design/web-react'
 import {
     IconDashboard,
@@ -18,31 +18,15 @@ import PositionList from './pages/PositionList'
 import DataUpload from './pages/DataUpload'
 import WuhanView from './pages/WuhanView'
 import WatchList from './pages/WatchList'
-import LockScreen from './components/LockScreen'
 import './App.css'
 
 const { Header, Content, Footer } = Layout
 const { Title } = Typography
 
 const App: React.FC = () => {
-    const [isLocked, setIsLocked] = useState(true)
     const [drawerVisible, setDrawerVisible] = useState(false)
     const location = useLocation()
     const navigate = useNavigate()
-
-    useEffect(() => {
-        const unlocked = sessionStorage.getItem('app_unlocked') === 'true'
-        setIsLocked(!unlocked)
-    }, [])
-
-    const handleUnlock = (): void => {
-        sessionStorage.setItem('app_unlocked', 'true')
-        setIsLocked(false)
-    }
-
-    if (isLocked) {
-        return <LockScreen onUnlock={handleUnlock} />
-    }
 
     return (
         <Layout className="app-layout" style={{ minHeight: '100vh' }}>
@@ -159,7 +143,7 @@ const App: React.FC = () => {
                         <Route path="/trend" element={<TrendView />} />
                         <Route path="/positions" element={<PositionList />} />
                         <Route path="/list" element={<PositionList />} />
-                        <Route path="/upload" element={<DataUpload />} />
+                        <Route path="/upload" element={import.meta.env.DEV ? <DataUpload /> : <Navigate to="/" replace />} />
                     </Routes>
                 </div>
             </Content>

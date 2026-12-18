@@ -120,7 +120,7 @@ def save_applications(df, report_date):
     for _, row in df.iterrows():
         code = row['code']
         # Skip invalid codes or "Total" rows
-        if not code or code.lower() == 'nan' or code == '合计':
+        if pd.isna(code) or not code or code.lower() == 'nan' or code == '合计':
             continue
             
         data.append((
